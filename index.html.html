@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calisto Valley, Krabi — In-Villa Breakfast Time Slot Reservation</title>
+  <style>
+    :root {
+      --bg-page: #fbfaf7;
+      --bg-card: #ffffff;
+      --bg-soft: #f9f6ef;
+      --gold: #c5a059;
+      --gold-dark: #9c7a38;
+      --gold-light: rgba(197, 160, 89, 0.14);
+      --text-main: #26231e;
+      --text-muted: #70695d;
+      --border: #e8dec8;
+      --booked-bg: #f4f2ed;
+      --booked-text: #9f998d;
+      --danger: #b44a3a;
+      --radius-lg: 22px;
+      --radius-md: 15px;
+      --radius-sm: 11px;
+      --shadow: 0 12px 34px rgba(156, 122, 56, 0.06);
+      --font-en: "Palatino Linotype", "Book Antiqua", Palatino, "Times New Roman", Georgia, serif;
+      --font-th: "Noto Sans Thai", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 36px 18px 84px;
+      font-family: var(--font-th);
+      background: linear-gradient(180deg, #fcfbf9 0%, var(--bg-page) 100%);
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    .en-text {
+      font-family: var(--font-en);
+      font-size: 1.08em;
+      letter-spacing: 0.25px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 24px;
+      padding: 14px 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow);
+    }
+
+    .date-control {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .date-control label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gold-dark);
+    }
+
+    .date-control input[type="date"] {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-family: var(--font-en);
+      color: var(--text-main);
+      background: #fff;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-main);
+      padding: 8px 15px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--gold);
+      background: var(--bg-soft);
+    }
+
+    .btn-tomorrow {
+      border-color: #dec79a;
+      background: var(--bg-soft);
+      color: var(--gold-dark);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      color: #fff;
+      border: none;
+      padding: 11px 22px;
+      font-size: 14px;
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.04);
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .property-name {
+      margin: 0 0 6px;
+      font-family: var(--font-en);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .page-title-en {
+      margin: 0 0 6px;
+      font-family: var(--font-en);
+      font-size: 25px;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: 0.3px;
+      color: var(--gold-dark);
+    }
+
+    .page-title-th {
+      margin: 0 0 20px;
+      font-size: 14px;
+      color: var(--text-muted);
+      padding-bottom: 18px;
+      border-bottom: 1px solid #f0e8d8;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 15px 17px;
+      border-radius: var(--radius-md);
+      background: var(--bg-soft);
+      margin-bottom: 14px;
+    }
+
+    .info-symbol {
+      color: var(--gold);
+      font-size: 15px;
+      line-height: 1.5;
+      flex-shrink: 0;
+    }
+
+    .info-text-wrap {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .info-en {
+      margin: 0 0 7px;
+      font-family: var(--font-en);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.55;
+      letter-spacing: 0.2px;
+      color: var(--text-main);
+    }
+
+    .info-th {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    .policy-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 15px 17px;
+      border-radius: var(--radius-md);
+      background: #fdfaf3;
+      border: 1px solid #ece0c4;
+      font-size: 13.5px;
+    }
+
+    .policy-en {
+      margin: 0 0 5px;
+      font-family: var(--font-en);
+      font-size: 14px;
+      line-height: 1.55;
+      letter-spacing: 0.2px;
+      color: var(--text-main);
+    }
+
+    .policy-th {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .field label .en-label {
+      font-family: var(--font-en);
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .field span.sub {
+      font-weight: 400;
+      color: var(--text-muted);
+      font-size: 12.5px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text-main);
+      background: #fff;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px var(--gold-light);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .dot-available {
+      background: #fff;
+      border: 1.5px solid var(--gold);
+    }
+
+    .dot-selected {
+      background: var(--gold);
+    }
+
+    .dot-booked {
+      background: #dcd7cc;
+    }
+
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .slot-btn {
+      padding: 13px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-main);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.16s ease;
+    }
+
+    .slot-btn:hover:not(:disabled) {
+      border-color: var(--gold);
+      background: var(--bg-soft);
+      transform: translateY(-1px);
+    }
+
+    .slot-btn.selected {
+      background: var(--gold-light);
+      border-color: var(--gold-dark);
+      box-shadow: 0 0 0 1px var(--gold-dark);
+    }
+
+    .slot-btn:disabled {
+      background: var(--booked-bg);
+      color: var(--booked-text);
+      border-color: #e7e3da;
+      cursor: not-allowed;
+    }
+
+    .slot-time {
+      display: block;
+      font-family: var(--font-en);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .slot-status {
+      display: block;
+      font-size: 11.5px;
+      margin-top: 3px;
+      color: var(--text-muted);
+    }
+
+    .slot-btn.selected .slot-status {
+      color: var(--gold-dark);
+      font-weight: 600;
+    }
+
+    .submit-row {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid #f2ead9;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .selected-summary {
+      font-size: 14px;
+      color: var(--gold-dark);
+      font-weight: 600;
+    }
+
+    .alert {
+      margin-top: 14px;
+      padding: 12px 15px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      display: none;
+    }
+
+    .alert.show { display: block; }
+    .alert-error { background: #fdf1ef; border: 1px solid #ecc4bd; color: var(--danger); }
+    .alert-success { background: #f4f8f2; border: 1px solid #c9dec0; color: #2f5d24; }
+
+    .receipt {
+      display: none;
+      border: 1.5px solid var(--gold);
+      background: #fffdf9;
+    }
+
+    .receipt.show { display: block; }
+
+    .receipt-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .receipt-title {
+      margin: 0;
+      font-family: var(--font-en);
+      font-size: 18px;
+      color: var(--gold-dark);
+    }
+
+    .receipt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      font-size: 13.5px;
+      margin-bottom: 14px;
+    }
+
+    /* Small bottom-left Google Form symbol button */
+    .gform-fab {
+      position: fixed;
+      left: 16px;
+      bottom: 16px;
+      z-index: 40;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text-muted);
+      font-family: var(--font-en);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+      transition: all 0.16s ease;
+    }
+
+    .gform-fab:hover {
+      color: var(--gold-dark);
+      border-color: var(--gold);
+      background: #fff;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 22, 17, 0.48);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.show { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 540px;
+      background: #fff;
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 16px;
+      color: var(--gold-dark);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="toolbar">
+      <div class="date-control">
+        <label for="bookingDate"><span class="en-text">Breakfast Date</span> / วันที่รับอาหารเช้า:</label>
+        <input type="date" id="bookingDate" />
+        <button type="button" class="btn btn-tomorrow" id="tomorrowBtn">✦ <span class="en-text">Tomorrow</span> / พรุ่งนี้</button>
+      </div>
+    </div>
+
+    <form id="bookingForm" novalidate>
+      <!-- Combined Box: Title, Details & Time Change Policy before 21:00 -->
+      <section class="card">
+        <p class="property-name">✦ Calisto Valley, Krabi</p>
+        <h1 class="page-title-en">In-Villa Breakfast Time Slot Reservation</h1>
+        <p class="page-title-th">จองรอบเวลาบริการอาหารเช้าในวิลล่า (07:00 – 10:30 น.)</p>
+
+        <div class="info-row">
+          <span class="info-symbol">❖</span>
+          <div class="info-text-wrap">
+            <p class="info-en">(10 min serving + 5 min walking &amp; prep) Please select a 15-minute slot — 1 villa per slot — for tomorrow morning (07:00–10:30).</p>
+            <p class="info-th">(เสิร์ฟ 10 นาที + เดินและเตรียมตัว 5 นาที) กรุณาเลือกรอบเวลา 15 นาที ต่อ 1 วิลล่า สำหรับเช้าวันถัดไป (07:00–10:30 น.)</p>
+          </div>
+        </div>
+
+        <div class="policy-row">
+          <span class="info-symbol">✆</span>
+          <div>
+            <p class="policy-en">
+              <strong>Morning Trip &amp; Time Change:</strong> If you have a morning tour or wish to change your time slot, please notify us <strong>before 21:00</strong> via Front Desk WhatsApp <strong>+66 97 142 9960</strong>.
+            </p>
+            <p class="policy-th">
+              หากมีทริปหรือต้องการเปลี่ยนรอบเวลา กรุณาแจ้งล่วงหน้าก่อน <strong>21:00 น.</strong> ทาง WhatsApp แผนกต้อนรับ <strong>+66 97 142 9960</strong>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Guest Information -->
+      <section class="card">
+        <div class="form-grid">
+          <div class="field">
+            <label for="villaNo"><span class="en-label">Villa Number</span> <span class="sub">/ หมายเลขวิลล่า *</span></label>
+            <select id="villaNo" required>
+              <option value="">-- Select Villa / เลือกวิลล่า --</option>
+              <option value="Villa A101">Villa A101</option>
+              <option value="Villa A102">Villa A102</option>
+              <option value="Villa A103">Villa A103</option>
+              <option value="Villa A104">Villa A104</option>
+              <option value="Villa A105">Villa A105</option>
+              <option value="Villa A106">Villa A106</option>
+              <option value="Villa A107">Villa A107</option>
+              <option value="Villa A108">Villa A108</option>
+              <option value="Villa A109">Villa A109</option>
+              <option value="Villa A110">Villa A110</option>
+              <option value="Villa A111">Villa A111</option>
+              <option value="Villa A112">Villa A112</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="guestName"><span class="en-label">Guest Name</span> <span class="sub">/ ชื่อผู้เข้าพัก *</span></label>
+            <input type="text" id="guestName" placeholder="Full name / ชื่อ-นามสกุล" required />
+          </div>
+          <div class="field">
+            <label for="guestCount"><span class="en-label">Guests</span> <span class="sub">/ จำนวนท่าน</span></label>
+            <select id="guestCount">
+              <option value="1">1 Guest / 1 ท่าน</option>
+              <option value="2" selected>2 Guests / 2 ท่าน</option>
+              <option value="3">3 Guests / 3 ท่าน</option>
+              <option value="4">4 Guests / 4 ท่าน</option>
+              <option value="5+">5+ Guests / 5 ท่านขึ้นไป</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="specialNote"><span class="en-label">Note</span> <span class="sub">/ โน๊ตเพิ่มเติม</span></label>
+            <textarea id="specialNote" rows="2" placeholder="e.g. No milk, crispy toast, juice only / เช่น ไม่เอานม ขนมปังกรอบๆ เอาแค่น้ำผลไม้"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- Time Slot Selection -->
+      <section class="card">
+        <div class="legend">
+          <span class="legend-item"><i class="dot dot-available"></i><span><span class="en-text">Available</span> / ว่าง</span></span>
+          <span class="legend-item"><i class="dot dot-selected"></i><span><span class="en-text">Selected</span> / ที่เลือก</span></span>
+          <span class="legend-item"><i class="dot dot-booked"></i><span><span class="en-text">Booked</span> / เต็มแล้ว</span></span>
+        </div>
+
+        <div class="slots-grid" id="slotsGrid" aria-label="15-minute breakfast slots"></div>
+
+        <div id="errorAlert" class="alert alert-error"></div>
+        <div id="successAlert" class="alert alert-success"></div>
+
+        <div class="submit-row">
+          <div class="selected-summary" id="selectedSummary">✦ Selected Slot: None / ยังไม่เลือกรอบเวลา</div>
+          <button type="submit" class="btn btn-gold" id="submitBtn"><span class="en-text">Confirm Time Slot</span> / ยืนยันรอบเวลา</button>
+        </div>
+      </section>
+    </form>
+
+    <section class="card receipt" id="receiptCard">
+      <div class="receipt-header">
+        <h2 class="receipt-title">✦ Booking Confirmed — Calisto Valley, Krabi</h2>
+        <span id="receiptCode" style="font-size:12px;color:var(--text-muted);"></span>
+      </div>
+      <div class="receipt-grid" id="receiptBody"></div>
+      <p style="margin:0;font-size:12.5px;color:var(--text-muted);">
+        Need a morning trip adjustment or slot change? Notify us before <strong>21:00</strong> on WhatsApp <strong>+66 97 142 9960</strong>. / หากมีทริปหรือต้องการเปลี่ยนเวลา แจ้งก่อน <strong>21:00 น.</strong> ที่ WhatsApp <strong>+66 97 142 9960</strong>
+      </p>
+    </section>
+  </div>
+
+  <!-- Small Bottom-Left Google Form Symbol Button -->
+  <button type="button" class="gform-fab" id="openGformBtn" title="Google Form Setup" aria-label="Google Form Setup">
+    <span>⚙</span>
+    <span>G-Form</span>
+  </button>
+
+  <!-- Google Form Setup Modal -->
+  <div class="modal-backdrop" id="gformModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalTitle">Google Form Integration / ตั้งค่าเชื่อมต่อ Google Form</h3>
+        <button type="button" class="btn" id="closeModalBtn">Close</button>
+      </div>
+      <p style="margin:0 0 12px;font-size:12.5px;color:var(--text-muted);">
+        Paste your Google Form <code>/formResponse</code> URL and <code>entry.xxxxx</code> IDs so every confirmed slot is also logged to your Google Sheet.
+      </p>
+      <div class="form-grid">
+        <div class="field full">
+          <label for="gfActionUrl">Google Form Action URL (/formResponse)</label>
+          <input type="url" id="gfActionUrl" placeholder="https://docs.google.com/forms/d/e/.../formResponse" />
+        </div>
+        <div class="field">
+          <label for="gfEntryDate">Date Entry ID</label>
+          <input type="text" id="gfEntryDate" placeholder="entry.111111111" />
+        </div>
+        <div class="field">
+          <label for="gfEntrySlot">Time Slot Entry ID</label>
+          <input type="text" id="gfEntrySlot" placeholder="entry.222222222" />
+        </div>
+        <div class="field">
+          <label for="gfEntryVilla">Villa No. Entry ID</label>
+          <input type="text" id="gfEntryVilla" placeholder="entry.333333333" />
+        </div>
+        <div class="field">
+          <label for="gfEntryName">Guest Name Entry ID</label>
+          <input type="text" id="gfEntryName" placeholder="entry.444444444" />
+        </div>
+        <div class="field">
+          <label for="gfEntryGuests">Guests Entry ID</label>
+          <input type="text" id="gfEntryGuests" placeholder="entry.555555555" />
+        </div>
+        <div class="field">
+          <label for="gfEntryNote">Note Entry ID</label>
+          <input type="text" id="gfEntryNote" placeholder="entry.666666666" />
+        </div>
+      </div>
+      <div class="submit-row">
+        <span style="font-size:12px;color:var(--text-muted);">Saved in browser</span>
+        <button type="button" class="btn btn-gold" id="saveGformBtn">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_BOOKINGS = "calisto_abf_bookings_v3";
+      const STORAGE_GFORM = "calisto_abf_gform_v3";
+
+      const SLOTS = [
+        "07:00", "07:15", "07:30", "07:45",
+        "08:00", "08:15", "08:30", "08:45",
+        "09:00", "09:15", "09:30", "09:45",
+        "10:00", "10:15", "10:30"
+      ];
+
+      let memoryStore = {};
+      let selectedSlot = null;
+
+      function readStorage(key, fallback) {
+        try {
+          const raw = window.localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (err) {
+          return memoryStore[key] !== undefined ? memoryStore[key] : fallback;
+        }
+      }
+
+      function writeStorage(key, value) {
+        memoryStore[key] = value;
+        try {
+          window.localStorage.setItem(key, JSON.stringify(value));
+        } catch (err) {}
+      }
+
+      const dateInput = document.getElementById("bookingDate");
+      const tomorrowBtn = document.getElementById("tomorrowBtn");
+      const slotsGrid = document.getElementById("slotsGrid");
+      const bookingForm = document.getElementById("bookingForm");
+      const villaInput = document.getElementById("villaNo");
+      const guestNameInput = document.getElementById("guestName");
+      const guestCountInput = document.getElementById("guestCount");
+      const specialNoteInput = document.getElementById("specialNote");
+      const selectedSummary = document.getElementById("selectedSummary");
+      const errorAlert = document.getElementById("errorAlert");
+      const successAlert = document.getElementById("successAlert");
+      const receiptCard = document.getElementById("receiptCard");
+      const receiptBody = document.getElementById("receiptBody");
+      const receiptCode = document.getElementById("receiptCode");
+
+      function getTomorrowISO() {
+        const d = new Date();
+        d.setDate(d.getDate() + 1);
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, "0");
+        const dd = String(d.getDate()).padStart(2, "0");
+        return yyyy + "-" + mm + "-" + dd;
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function showError(msg) {
+        successAlert.classList.remove("show");
+        errorAlert.textContent = msg;
+        errorAlert.classList.add("show");
+      }
+
+      function showSuccess(msg) {
+        errorAlert.classList.remove("show");
+        successAlert.textContent = msg;
+        successAlert.classList.add("show");
+      }
+
+      function clearAlerts() {
+        errorAlert.classList.remove("show");
+        successAlert.classList.remove("show");
+      }
+
+      function updateSelectedSummary() {
+        if (!selectedSlot) {
+          selectedSummary.textContent = "✦ Selected Slot: None / ยังไม่เลือกรอบเวลา";
+        } else {
+          selectedSummary.textContent = "✦ Selected Slot: " + selectedSlot + " (" + dateInput.value + ") / รอบที่เลือก: " + selectedSlot + " น.";
+        }
+      }
+
+      function renderSlots() {
+        const dateKey = dateInput.value || getTomorrowISO();
+        const allBookings = readStorage(STORAGE_BOOKINGS, {});
+        const dayBookings = allBookings[dateKey] || {};
+
+        if (selectedSlot && dayBookings[selectedSlot]) {
+          selectedSlot = null;
+        }
+
+        slotsGrid.innerHTML = "";
+        SLOTS.forEach(function (slot) {
+          const bookedInfo = dayBookings[slot];
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "slot-btn";
+
+          const timeSpan = document.createElement("span");
+          timeSpan.className = "slot-time";
+          timeSpan.textContent = slot;
+
+          const statusSpan = document.createElement("span");
+          statusSpan.className = "slot-status";
+
+          if (bookedInfo) {
+            btn.disabled = true;
+            statusSpan.textContent = "Booked (" + bookedInfo.villaNo + ") / เต็มแล้ว";
+          } else {
+            if (selectedSlot === slot) {
+              btn.classList.add("selected");
+              statusSpan.textContent = "Selected / เลือกแล้ว";
+            } else {
+              statusSpan.textContent = "Available / ว่าง";
+            }
+            btn.addEventListener("click", function () {
+              selectedSlot = slot;
+              clearAlerts();
+              renderSlots();
+              updateSelectedSummary();
+            });
+          }
+
+          btn.appendChild(timeSpan);
+          btn.appendChild(statusSpan);
+          slotsGrid.appendChild(btn);
+        });
+
+        updateSelectedSummary();
+      }
+
+      function submitToGoogleForm(payload) {
+        const cfg = readStorage(STORAGE_GFORM, {});
+        if (!cfg.actionUrl) return;
+
+        const formData = new URLSearchParams();
+        if (cfg.entryDate) formData.append(cfg.entryDate, payload.date);
+        if (cfg.entrySlot) formData.append(cfg.entrySlot, payload.slot);
+        if (cfg.entryVilla) formData.append(cfg.entryVilla, payload.villaNo);
+        if (cfg.entryName) formData.append(cfg.entryName, payload.guestName);
+        if (cfg.entryGuests) formData.append(cfg.entryGuests, payload.guests);
+        if (cfg.entryNote) formData.append(cfg.entryNote, payload.note);
+
+        fetch(cfg.actionUrl, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: formData.toString()
+        }).catch(function () {});
+      }
+
+      function renderReceipt(record) {
+        receiptCode.textContent = "Ref: " + record.ref;
+        receiptBody.innerHTML =
+          "<div><strong>Property:</strong> Calisto Valley, Krabi</div>" +
+          "<div><strong>Date / วันที่:</strong> " + escapeHtml(record.date) + "</div>" +
+          "<div><strong>Time Slot / รอบเวลา:</strong> " + escapeHtml(record.slot) + "</div>" +
+          "<div><strong>Villa No. / วิลล่า:</strong> " + escapeHtml(record.villaNo) + "</div>" +
+          "<div><strong>Guest / ผู้เข้าพัก:</strong> " + escapeHtml(record.guestName) + " (" + escapeHtml(record.guests) + ")</div>" +
+          "<div style=\"grid-column:1/-1;\"><strong>Note / โน๊ต:</strong> " + escapeHtml(record.note || "-") + "</div>";
+        receiptCard.classList.add("show");
+      }
+
+      bookingForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        clearAlerts();
+
+        const dateKey = dateInput.value;
+        const villaNo = villaInput.value.trim();
+        const guestName = guestNameInput.value.trim();
+        const guests = guestCountInput.value;
+        const note = specialNoteInput.value.trim();
+
+        if (!dateKey) {
+          showError("Please select a breakfast date. / กรุณาเลือกวันที่รับอาหารเช้า");
+          return;
+        }
+        if (!villaNo) {
+          showError("Please select your villa number (Villa A101–Villa A112). / กรุณาเลือกหมายเลขวิลล่า (Villa A101–Villa A112)");
+          villaInput.focus();
+          return;
+        }
+        if (!guestName) {
+          showError("Please enter the guest name. / กรุณากรอกชื่อผู้เข้าพัก");
+          guestNameInput.focus();
+          return;
+        }
+        if (!selectedSlot) {
+          showError("Please select a 15-minute time slot. / กรุณาเลือกรอบเวลา 15 นาที");
+          return;
+        }
+
+        const allBookings = readStorage(STORAGE_BOOKINGS, {});
+        if (!allBookings[dateKey]) {
+          allBookings[dateKey] = {};
+        }
+
+        if (allBookings[dateKey][selectedSlot]) {
+          showError("This time slot has just been booked. Please pick another slot. / รอบเวลานี้ถูกจองไปแล้ว กรุณาเลือกรอบอื่น");
+          renderSlots();
+          return;
+        }
+
+        const existingVillaSlot = Object.entries(allBookings[dateKey]).find(function (entry) {
+          return entry[1].villaNo.toUpperCase() === villaNo.toUpperCase();
+        });
+        if (existingVillaSlot) {
+          showError(
+            villaNo + " already has slot " + existingVillaSlot[0] + " on " + dateKey +
+            ". Notify us before 21:00 to change. / " + villaNo + " จองรอบ " + existingVillaSlot[0] +
+            " ไปแล้ว หากต้องการเปลี่ยนเวลากรุณาแจ้งก่อน 21:00 น."
+          );
+          return;
+        }
+
+        const record = {
+          ref: "CVK-" + Math.random().toString(36).substring(2, 7).toUpperCase(),
+          date: dateKey,
+          slot: selectedSlot,
+          villaNo: villaNo,
+          guestName: guestName,
+          guests: guests,
+          note: note
+        };
+
+        allBookings[dateKey][selectedSlot] = record;
+        writeStorage(STORAGE_BOOKINGS, allBookings);
+        submitToGoogleForm(record);
+
+        showSuccess("Slot " + selectedSlot + " confirmed for " + villaNo + ". / ยืนยันรอบเวลา " + selectedSlot + " สำหรับ " + villaNo + " เรียบร้อยแล้ว");
+        renderReceipt(record);
+
+        selectedSlot = null;
+        renderSlots();
+        updateSelectedSummary();
+      });
+
+      tomorrowBtn.addEventListener("click", function () {
+        dateInput.value = getTomorrowISO();
+        selectedSlot = null;
+        clearAlerts();
+        renderSlots();
+      });
+
+      const gformModal = document.getElementById("gformModal");
+      document.getElementById("openGformBtn").addEventListener("click", function () {
+        const cfg = readStorage(STORAGE_GFORM, {});
+        document.getElementById("gfActionUrl").value = cfg.actionUrl || "";
+        document.getElementById("gfEntryDate").value = cfg.entryDate || "";
+        document.getElementById("gfEntrySlot").value = cfg.entrySlot || "";
+        document.getElementById("gfEntryVilla").value = cfg.entryVilla || "";
+        document.getElementById("gfEntryName").value = cfg.entryName || "";
+        document.getElementById("gfEntryGuests").value = cfg.entryGuests || "";
+        document.getElementById("gfEntryNote").value = cfg.entryNote || "";
+        gformModal.classList.add("show");
+      });
+
+      document.getElementById("closeModalBtn").addEventListener("click", function () {
+        gformModal.classList.remove("show");
+      });
+
+      document.getElementById("saveGformBtn").addEventListener("click", function () {
+        writeStorage(STORAGE_GFORM, {
+          actionUrl: document.getElementById("gfActionUrl").value.trim(),
+          entryDate: document.getElementById("gfEntryDate").value.trim(),
+          entrySlot: document.getElementById("gfEntrySlot").value.trim(),
+          entryVilla: document.getElementById("gfEntryVilla").value.trim(),
+          entryName: document.getElementById("gfEntryName").value.trim(),
+          entryGuests: document.getElementById("gfEntryGuests").value.trim(),
+          entryNote: document.getElementById("gfEntryNote").value.trim()
+        });
+        gformModal.classList.remove("show");
+        showSuccess("Google Form settings saved. / บันทึกการตั้งค่า Google Form เรียบร้อยแล้ว");
+      });
+
+      dateInput.addEventListener("change", function () {
+        selectedSlot = null;
+        clearAlerts();
+        renderSlots();
+      });
+
+      dateInput.value = getTomorrowISO();
+      renderSlots();
+    })();
+  </script>
+</body>
+</html>
