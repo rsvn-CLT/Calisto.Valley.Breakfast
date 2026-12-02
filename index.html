@@ -667,6 +667,15 @@
     (function () {
       const STORAGE_BOOKINGS = "calisto_abf_bookings_v3";
       const STORAGE_GFORM = "calisto_abf_gform_v3";
+      const DEFAULT_GFORM = {
+        actionUrl: "https://docs.google.com/forms/d/e/1FAIpQLScTB2V4omJOgl5N6IApxT7xwVlnWs2UXjgcshCz0LFav6jQvw/formResponse",
+        entryDate: "entry.649624603",
+        entrySlot: "entry.440763249",
+        entryVilla: "entry.372985687",
+        entryName: "entry.675176288",
+        entryGuests: "entry.499841665",
+        entryNote: "entry.578441971"
+      };
 
       const SLOTS = [
         "07:00", "07:15", "07:30", "07:45",
@@ -708,6 +717,7 @@
       const receiptCard = document.getElementById("receiptCard");
       const receiptBody = document.getElementById("receiptBody");
       const receiptCode = document.getElementById("receiptCode");
+      const gformModal = document.getElementById("gformModal");
 
       function getTomorrowISO() {
         const d = new Date();
@@ -801,7 +811,7 @@
       }
 
       function submitToGoogleForm(payload) {
-        const cfg = readStorage(STORAGE_GFORM, {});
+        const cfg = readStorage(STORAGE_GFORM, DEFAULT_GFORM);
         if (!cfg.actionUrl) return;
 
         const formData = new URLSearchParams();
@@ -913,16 +923,15 @@
         renderSlots();
       });
 
-      const gformModal = document.getElementById("gformModal");
       document.getElementById("openGformBtn").addEventListener("click", function () {
-        const cfg = readStorage(STORAGE_GFORM, {});
-        document.getElementById("gfActionUrl").value = cfg.actionUrl || "";
-        document.getElementById("gfEntryDate").value = cfg.entryDate || "";
-        document.getElementById("gfEntrySlot").value = cfg.entrySlot || "";
-        document.getElementById("gfEntryVilla").value = cfg.entryVilla || "";
-        document.getElementById("gfEntryName").value = cfg.entryName || "";
-        document.getElementById("gfEntryGuests").value = cfg.entryGuests || "";
-        document.getElementById("gfEntryNote").value = cfg.entryNote || "";
+        const cfg = readStorage(STORAGE_GFORM, DEFAULT_GFORM);
+        document.getElementById("gfActionUrl").value = cfg.actionUrl || DEFAULT_GFORM.actionUrl;
+        document.getElementById("gfEntryDate").value = cfg.entryDate || DEFAULT_GFORM.entryDate;
+        document.getElementById("gfEntrySlot").value = cfg.entrySlot || DEFAULT_GFORM.entrySlot;
+        document.getElementById("gfEntryVilla").value = cfg.entryVilla || DEFAULT_GFORM.entryVilla;
+        document.getElementById("gfEntryName").value = cfg.entryName || DEFAULT_GFORM.entryName;
+        document.getElementById("gfEntryGuests").value = cfg.entryGuests || DEFAULT_GFORM.entryGuests;
+        document.getElementById("gfEntryNote").value = cfg.entryNote || DEFAULT_GFORM.entryNote;
         gformModal.classList.add("show");
       });
 
